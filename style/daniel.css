@@ -1,0 +1,251 @@
+/* Variabel Warna untuk mempermudah perubahan */
+:root {
+  --bg-color: #dbebe6; /* Warna latar belakang footer */
+  --text-color: #3f685c; /* Warna teks utama (hitam kehijauan) */
+  --link-hover-color: #000; /* Warna tautan saat di-hover */
+  --social-bg-color: #0b2e02; /* Warna latar belakang ikon sosial (hijau gelap) */
+  --social-icon-color: #fff; /* Warna ikon sosial */
+  --dark-color: #1f342e; /* Warna teks gelap */
+}
+
+/* Reset dasar */
+body {
+  margin: 0;
+  padding: 0;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #f0f0f0; /* Latar belakang body agar footer terlihat */
+}
+
+/* --- Styling Footer Utama --- */
+.site-footer {
+  background-color: var(--bg-color);
+  padding: 40px 80px; /* Padding di sekitar footer */
+  color: var(--text-color);
+  line-height: 1.6;
+}
+
+.footer-content {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* --- Bagian Kolom Tautan --- */
+.footer-columns {
+  display: flex;
+  justify-content: space-between;
+  padding-bottom: 50px;
+  flex-wrap: wrap;
+}
+
+.footer-col {
+  width: 20%;
+  min-width: 150px;
+  margin-bottom: 20px;
+}
+
+.footer-col h3 {
+  font-size: 1.1em;
+  font-weight: bold;
+  margin-bottom: 15px;
+  color: var(--dark-color);
+}
+
+.footer-col ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.footer-col ul li {
+  margin-bottom: 8px;
+}
+
+.footer-col ul li a {
+  text-decoration: none;
+  color: var(--text-color);
+  font-size: 0.95em;
+  transition: color 0.3s;
+}
+
+.footer-col ul li a:hover {
+  color: var(--link-hover-color);
+}
+
+/* Styling Khusus Kolom Downloads (untuk ikon) */
+.downloads-list {
+  display: flex;
+  gap: 30px;
+  align-items: flex-start;
+}
+
+.icon-stack {
+  position: relative;
+  width: 60px;
+  height: 60px;
+  margin-left: -10px;
+}
+
+.icon-placeholder {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background-color: #333;
+  color: white;
+  font-size: 20px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-weight: bold;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+.icon-stack .icon-placeholder:nth-child(2) {
+  background-color: #555;
+  transform: translate(15px, 15px);
+  z-index: 1;
+}
+
+/* --- Bagian Newsletter --- */
+.footer-newsletter {
+  text-align: center;
+  padding: 40px 0 20px 0;
+}
+
+.footer-newsletter h4 {
+  font-size: 1.5em;
+  margin-bottom: 10px;
+  font-weight: 700;
+  color: var(--dark-color);
+}
+
+.footer-newsletter p {
+  font-size: 0.9em;
+  color: var(--text-color);
+  margin: 5px 0;
+}
+
+.copyright {
+  margin-top: 15px !important;
+  font-size: 0.85em !important;
+}
+
+/* --- Bagian Bawah (3 Kolom/Seksi) --- */
+.footer-bottom {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding-top: 20px;
+  /* Menghapus border-top di sini, karena sudah ada di desain sebelumnya dan tidak ada di gambar terakhir */
+  /* Jika Anda ingin garis pemisah atas muncul lagi: border-top: 1px solid rgba(63, 104, 92, 0.2); */
+  gap: 0;
+  padding: 20px 0;
+}
+
+.footer-bottom-section {
+  display: flex;
+  align-items: center;
+  font-size: 0.9em;
+  color: var(--text-color);
+  padding: 0 15px;
+  height: 40px; /* Diatur setinggi ikon untuk garis yang rapi */
+}
+
+/* Bagian Ikon Sosial (Kiri) */
+.social-icons-group {
+  gap: 10px;
+  padding-right: 15px;
+}
+
+/* Bagian Tengah (Instagram & Teks) */
+.middle-content {
+  /* Garis pemisah vertikal di sebelah kiri */
+  border-left: 1px solid rgba(63, 104, 92, 0.3);
+  gap: 8px;
+  padding-left: 15px;
+}
+
+/* Bagian Kanan (Teks) */
+.right-content {
+  /* Garis pemisah vertikal di sebelah kiri */
+  border-left: 1px solid rgba(63, 104, 92, 0.3);
+  padding-left: 15px;
+}
+
+/* --- Styling Ikon Sosial --- */
+.social-link {
+  display: block;
+  width: 40px;
+  height: 40px;
+  background-color: var(--social-bg-color);
+  border-radius: 8px; /* Sudut membulat */
+  position: relative;
+  text-indent: -9999px;
+}
+
+/* Ikon FA, IG, WA (Placeholder) */
+.social-link::before {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 18px;
+  font-weight: bold;
+  color: var(--social-icon-color);
+  text-indent: 0;
+}
+.social-link.facebook-icon::before {
+  content: "f";
+}
+.social-link.whatsapp-icon::before {
+  content: "w";
+}
+.social-link.instagram-icon::before {
+  content: "i";
+}
+
+/* --- Media Queries Dasar untuk Responsif --- */
+@media (max-width: 768px) {
+  .site-footer {
+    padding: 30px 20px;
+  }
+  .footer-columns {
+    justify-content: flex-start;
+    gap: 30px;
+  }
+  .footer-col {
+    width: 45%;
+    min-width: unset;
+  }
+  .downloads-list {
+    flex-direction: column;
+    gap: 10px;
+  }
+  .footer-bottom {
+    flex-direction: column;
+    align-items: center;
+    /* Menghapus padding/border agar rapi saat kolom pecah */
+    padding: 20px 0 0 0;
+    border-top: 1px solid rgba(63, 104, 92, 0.2);
+  }
+
+  /* Atur ulang tata letak 3 bagian di mobile */
+  .footer-bottom-section {
+    border-left: none !important; /* Hapus garis vertikal */
+    padding: 10px 0;
+    width: 100%;
+    justify-content: center; /* Rata tengah semua item di mobile */
+    height: auto;
+  }
+
+  .social-icons-group {
+    padding-right: 0;
+  }
+
+  .middle-content,
+  .right-content {
+    padding-left: 0;
+  }
+}
